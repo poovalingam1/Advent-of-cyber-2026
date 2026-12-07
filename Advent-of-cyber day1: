@@ -1,0 +1,29 @@
+📖 The Challenge
+A beginner-friendly intro to **Windows user accounts**, wrapped in the Wareville story: someone’s hiding in the machine under an account that shouldn’t be there. 
+
+The Motive:** Learn who’s who on the box, understand how Windows permissions and Event Logs work, and ultimately identify and disable the imposter’s account from the device.
+
+🧭 Walkthrough Overview
+
+1. 🕵️ Who’s Who: Audited the user accounts on the machine to identify the *Employee of the Month* and the *new intern*.
+2. 🔑 Permissions: Identified which local security group grants an account full administrative control over a Windows machine.
+3. 📊 Event Log Basics: Used the native Windows logging utility to hunt for suspicious login activity via Event IDs.
+4. 🚫 The Imposter:Pinpointed the unauthorized user account hiding in the system and disabled it.
+
+🚩 Quest Flags & Answers
+
+| # | Question | Answer / Flag |
+| :-: | :--- | :--- |
+| **1** | Who is the Employee of the Month? | `Vihari` |
+| **2** | Who is the new intern? | `Buzz` |
+| **3** | Which group gives an account full control of a Windows machine? | `Administrators` |
+| **4** | Which tool shows a record of events on a Windows machine? | `Event Viewer` |
+| **5** | What Event ID shows a successful login? | `4624` |
+| **6** | **Final Flag** *(after disabling the imposter’s account)* | `THM{b3tt1_d4ngs_l0ck3d_0ut}` |
+
+---
+
+## 💡 Key Takeaways
+* **👑 Administrators Group:** Members of the `Administrators` group have unrestricted access and can do anything on the local Windows machine.
+* **🔍 Event Viewer:** The built-in Windows tool used to view, filter, and analyze system, application, and security logs.
+* **📝 Event ID 4624:** Specifically logs a **successful logon** event in the Windows Security log.
