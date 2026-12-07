@@ -1,0 +1,24 @@
+So let’s welcoming you all for day 5 Here we are going to see about OSINT. so what is OSINT Open Source Intelligence. Fancy name for a simple idea: finding out everything you can from information that’s already public.
+
+No hacking. No breaking in. No sneaking around. Just looking at what’s out there and connecting the dots — because people and organizations leak constantly without realizing it.
+
+Nobody forced the door. It was open the whole time.
+
+No exploit. No payload. No brute force. Just a website that politely handed over a map — a robots.txt file listing every path the owner wanted to hide, which is exactly how you find them. A PDF that quietly confessed who wrote it, when, and on what machine. A username left in a document property like a fingerprint on a glass.
+
+Here’s what should keep you up at night: you don’t need to hack a site to learn its secrets. You just need to read what it’s already telling you. Every public file is a confession. Every metadata field is a slip of the tongue. Every “hidden” path is hidden only from people who aren’t looking.
+
+Day 5 isn’t about breaking in. It’s about realizing the house was never locked — and someone left the lights on.
+
+The challenge flags
+Work through the room’s tasks: check the robots.txt, pull the PDF metadata, find the username. The flags drop out as you go — and each one is a "you found something public that shouldn't have been public" moment.
+
+(Drop in the exact flags from the room here as you complete them — the pattern is: robots.txt path → PDF author → username pivot.)
+
+Quick answer sheet — Day5
+QuestionAnswer
+
+File listing paths the owner doesn’t want crawled robots.txt
+Tool for extracting file metadata ExifTool
+Metadata field that often reveals a real name/username <starts with J?>
+What OSINT technique relies on? Publicly available information
