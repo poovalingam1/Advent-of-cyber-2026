@@ -1,0 +1,39 @@
+---
+
+Welcome you all for the sixth day so the topic is about LLM and how the LLM are being exploited by attackers from Day 3 we learned about phishing now we are going to see how these phishing mails are being crafted by LLM and we are going to learn how LLM generates text and AIDE(AI Investigation and Detection Engine) for phishing analysis and security research
+Task 1 & 2: How LLMs work (ELF)
+The core concept is next-token prediction. Think of your phone's autocomplete: you type "Happy" and it suggests "Christmas." An LLM does the same thing, but at massive scale - it reads everything written so far, predicts the most probable next token (roughly a word), adds it, and repeats until the message is complete .
+The architecture underneath is the transformer. Unlike older systems that read left-to-right, a transformer reads the whole input at once and weighs every word against every other word. That's why the phishing emails stayed coherent - the name, role, and manager were consistent throughout .
+Q: What does an LLM predict at each step to generate its output?
+A: Token (next token)
+Q: What do we call it when an LLM produces something that sounds correct but is actually wrong?
+A: Hallucination
+Q: Ask ELF "How does next-token prediction work?" - what phrase does it end with?
+A: "One token at a time"
+The hallucination warning matters: an LLM predicts probable text, it doesn't look facts up. It can confidently invent a phone number, a policy, or a statistic. Fluent ≠ accurate .
+
+---
+
+Task 3: Phishing analysis with AIDE
+Switch to the AIDE agent. Paste the phishing email and ask it to analyze whether it's phishing and explain why.
+The red flags AIDE identifies:
+Typosquatting: sender is townhall@warevile.thm - missing one l compared to the real wareville.thm
+
+Suspicious URL: https://tbfc-holiday-2026.thm/confirm - not a real Wareville domain, likely a credential-stealing fake login page
+
+Urgency: "click the link below before this Friday"
+
+This is the same phishing pattern from Day 3, but now you're using AI to do the spotting.
+
+---
+
+Task 3 Part B: Security research with AIDE
+The final section teaches multi-stage prompting - asking small, focused questions instead of one vague one. The scenario is Wareville Harbour, which has three main systems: a booking website, a cargo tracking system, and a lighthouse sensor .
+Walk through it step by step:
+Ask what Wareville Harbour is 
+Ask which services are most critical to protect
+Ask how to secure the lighthouse sensor <DHT-058M> and say programmable language to yes 
+
+When you ask how to secure the lighthouse sensor, AIDE provides the configuration and the flag appears.
+Q: What flag did you get after learning how to secure the lighthouse sensor?
+A: THM{lighthouse_secured!}
