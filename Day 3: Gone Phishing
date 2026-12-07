@@ -1,0 +1,37 @@
+So everything just start with an email. email its just people communicate and share files and photos what its looks like a normal one but a something is hiding inside in it . it sends to the people and gather all the sensitive information without your knowledge The scariest part of phishing is how boring it looks. No alarms. No exploits. Just an email that feels routine — until the invoice is paid, the credentials are gone, and the attacker has been sitting quietly inside the network for three weeks. The firewall did its job. The person didn’t. Today’s room is about making sure that person isn’t you.so how we safe ourselves from this thats why this room gives an undrstanding of Phishing
+
+Task 1: What kind of attack is this? (theory questions)
+Q: Phishing tricks a person into acting rather than breaking into software. What is the general category of attack this makes it?
+A: Social engineering
+
+You’re not exploiting a bug — you’re exploiting a human. That’s social engineering in a nutshell.
+
+Q: The Wareville email pushes readers to act before the offer disappears. Which persuasion lever does that time pressure create?
+A: Urgency
+
+“Act now or lose it” is one of the oldest tricks in the book. Urgency short-circuits careful thinking, which is exactly what attackers want.
+
+Q: The Google and Facebook fraud reached the staff who paid the invoices, never the security teams. Phishing therefore targets ______ rather than machines?
+A: people
+
+The famous Google/Facebook invoice fraud is the perfect example — the attackers never touched the tech. They just convinced the right humans to pay the wrong invoice. People, not machines.
+
+Q: On a desktop, what action lets you preview a link’s true destination without clicking it?
+A: hover
+
+Hover your mouse over a link and most clients show the real URL in the corner. Click nothing until you’ve checked it. (On mobile you can usually long-press instead.)
+
+Q: An email’s display name reads TBFC HR, but the real address ends in @wareviIle.thm with a capital I (I) where the lowercase l (l) should be. What kind of deceptive domain is this?
+A: Lookalike domain
+
+The classic I vs l switcheroo. The address looks legit at a glance, which is the whole point. Always read the actual domain, not the display name.
+
+Q: You get an unexpected, urgent request that claims to be from your employer. Before acting, you should confirm it through a separate, known-good route. What is this route called?
+A: Second Channel
+
+Don’t reply to the sketchy email to “verify” it — that’s just talking to the attacker. Call the known number, message the known contact, or walk over to their desk. A second, independent channel is the move.
+
+Task 2: The Wareville inbox challenge
+Flag: THM{wareville_mcskidy_last_line_of_defense}
+
+Work through the simulated Wareville inbox, spot the phishing tells (urgency, lookalike domain, suspicious links), and clear the pass threshold. The flag name is the lesson: you’re the last line of defense. No tool catches everything — a suspicious human catches the rest.
