@@ -1,0 +1,10 @@
+For Day 4 we learn about linux directories there are many directories in linux like root,bin,var,media,mnt,opt,tmp,usr it contains serveral functions but here an another important directory called /home A home directory is supposed to be private — but “private” only means “nobody’s looked yet.” Day 4 drops you into a filesystem where a secret is hiding in plain sight, written into a script like it belongs there. The lesson is uncomfortable: the most dangerous files aren’t the ones attackers upload. They’re the ones you left behind.
+
+A shorter, more hands-on day. The title is a nod to the movie — you’re poking around a home directory, finding things left where they shouldn’t be.
+
+Task: The secret in the script file
+The scenario drops you into a Linux home directory and asks you to dig through the files. The payoff is in a script file — read it (carefully, don’t just run random scripts you find lying around — very on-theme for a security room) and the secret is sitting there in plain sight.
+
+The lesson ties back to the whole season: secrets left in files on disk are secrets anyone with access can read. Check what’s in your home directory, and don’t leave sensitive data in scripts or notes.
+
+Flag: THM{m3rry_chr1stm4s_mcsk1dy}
