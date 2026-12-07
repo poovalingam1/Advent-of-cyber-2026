@@ -1,0 +1,52 @@
+So the title of the lab is Key Under the Mat so lets see what we are going to learn from this lets jump
+
+So today setup is about Passwords:
+
+why they get leaked, why we reuse them, and how attackers take advantage of our bad habits. The story follows the AoC crew as they deal with a breach, dig through someone’s social media, and learn why MFA is your friend.
+
+Task 1: Password reuse and bad habits (theory questions)
+These are the warm-up questions before you touch any tools.
+
+Q: Which attacker technique reuses the same leaked password across multiple services?
+A: Credential Stuffing
+
+This is the classic “one breach, many logins” attack. A leaked combo list gets sprayed against other sites because people reuse passwords. Straightforward once you’ve read the intro text.
+
+Q: What is the name of the error users make when they create passwords such as qwerty, tyuiop?
+A: Keyboard walk pattern
+
+Think of it as your fingers just walking across the keyboard — qwerty, asdf, zxcv, tyuiop. It looks random but it's a predictable pattern attackers bake into their wordlists.
+
+Q: What is the most important best practice you should use in a password?
+A: Length
+
+Not complexity, not symbols — length. A long passphrase beats a short “complex” password every time. The room hammers this point home.
+
+Q: What is the name of the password you can’t forget when you’re using a password manager?
+A: Master password
+
+Your password manager holds everything, so the one password that unlocks it becomes the single most important secret you own. Forget it and you’re locked out; leak it and everything’s gone.
+
+ask 2: The Break-In challenge
+Flag: THM{Ch3ckl1st_B34ts_H4ck3rs}
+
+The gist here: a checklist beats a hacker. Work through the challenge steps (the room walks you through the scenario), and the flag drops out at the end. Nothing exotic — it’s a “follow the process” task, which is kind of the point: good hygiene wins.
+
+Task 3: The Stalker’s Notebook challenge
+Flag: THM{Y0ur_P0st5_4r3_Clu35}
+
+This one is an OSINT-flavored lesson. The flag name is the moral of the story: your posts are clues. Everything you post publicly — birthdays, pet names, schools, “first car” nostalgia — feeds password guessing and security-question answers. Dig through the provided profile/notebook, piece the clues together, and the flag is there.
+
+Task 4: The Spare Key challenge
+Flag: THM{MFA_St0ps_Br34ch3s}
+
+The finale. Even with a leaked/reused password, MFA is the spare lock that stops the breach from becoming a full takeover. Complete the challenge steps and the flag confirms the lesson: MFA stops breaches.
+
+Takeaway for the walkthrough
+Day 2 is a nice breather after Day 1 — no heavy tooling, just solid password hygiene:
+
+Don’t reuse passwords (credential stuffing is real).
+Avoid keyboard walks and predictable patterns.
+Go long — length > complexity.
+Protect your master password like it’s the keys to the kingdom.
+Turn on MFA — it’s the spare key that saves you when the first lock fails.
