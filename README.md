@@ -1,19 +1,17 @@
-# Advent-of-cyber-2026
-A Complete walkthought of Advent of Cyber 2026 rooms
-Every December, TryHackMe hides a cybersecurity lesson behind each door of an advent calendar. Advent of Cyber gives you one free, guided hacking room per day, wraps it in a holiday story, and turns every finished room into an entry for a prize draw. For a lot of people it is the first time they ever capture a flag.
+# Advent of Cyber 2026
 
-what is Advent of cyber?
+A complete walkthrough collection for TryHackMe's Advent of Cyber 2026 rooms.
 
-Advent of Cyber is a free, month-long cybersecurity event run by TryHackMe every December. A new hands-on room opens each day, teaching one topic such as Linux, phishing analysis, web attacks or log analysis through guided questions. Completing rooms earns prize draw entries, and finishing every task by December 31 earns a certificate.
+## Walkthroughs
 
-TryHackMe has run it every year since 2019, and the old editions are still playable as numbered rooms (Advent of Cyber 2 was 2020, Advent of Cyber 3 was 2021 and 4 was 2025 and 5 was 2025). The event has grown into one of the largest beginner events in security: the Advent of Cyber 2026 room
-
-How Advent of Cyber Works
-You sign up for a free TryHackMe account and join the event room. Each day, a new task appears inside that room. A typical day looks like this:
-
-Read the story: a few paragraphs about what went wrong in the fictional town today, which sets up why the skill matters.
-Learn the concept: a short explanation with screenshots and example commands.
-Start the machine: a target VM boots for you, and you attack or investigate it from the AttackBox (a Linux machine in your browser) or from your own VM over OpenVPN.
-Answer the questions: each answer is a flag, a value from a log, a password or a filename.
-Get them all and the day is complete
-There is a sidequest for this event to gain more flags
+| Day | Topic | Notes |
+| ---: | --- | --- |
+| 1 | Windows user accounts and Event Logs | [Advent-of-cyber day1:](<Advent-of-cyber day1:>) |
+| 2 | Password security | [Day 2: Key under the mat](<Day 2: Key under the mat>) |
+| 3 | Phishing and social engineering | [Day 3: Gone Phishing](<Day 3: Gone Phishing>) |
+| 4 | Linux directories and exposed secrets | [Day4: home alone](<Day4: home alone>) |
+| 5 | Open-source intelligence (OSINT) | [Day5:Openhouse](<Day5:Openhouse>) |
+| 6 | Large language models and AI security | [Day6 : hLLM alone](<Day6 : hLLM alone>) |
+| 7 | Web technologies and HTTP | [Day7: (Home)page alone](<Day7: (Home)page alone>) |
+| 8 | Directory brute-forcing | [Day 8: Behind Every Door](<Day 8: Behind Every Door>) |
+| 9 | Insecure direct object references (IDOR) | [DAY 9:Next Door Neighbour](<DAY 9:Next Door Neighbour>) |
