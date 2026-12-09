@@ -1,0 +1,42 @@
+Welcoming you all for the eight day of the challenge in this room we are going to see about the vulnerability named IDOR (Insecure Direct Object Reference)is a common cybersecurity vulnerability that occurs when an application uses user-supplied input to access objects (like database records, files, or user profiles) directly without verifying if the user is actually authorized to view or modify them.
+
+The Coat Check
+Picture the coat check at a hotel. You hand over your coat, the attendant gives you ticket number 42, and your coat goes on hook 42. When you come back, you hand over the ticket and the attendant fetches whatever is on hook 42.
+
+Now picture an attendant who never actually looks at your face. You walk up, say “forty-three please”, and they hand you somebody else’s coat without a second thought. You did not pick a lock or sneak past anyone. You asked politely for a thing that was not yours, and nobody checked.
+
+Websites do this constantly.
+
+Your Own Account First
+Sign in to the portal with McSkidy’s subscriber details:
+
+mcskidy:h0meAl0ne2026
+
+You will land on her account page. It shows her name, her subscription, her address, and the notes the Gazette keeps on her account. All perfectly normal, and all information she is entitled to see.
+
+It ends with something like this:
+
+http://MACHINE_IP/account.php?user_id=54
+
+Theory: A web address carries instructions as well as a location. Everything before the ? says which page you want; everything after it tells that page what to show. Each instruction is a name and a value joined by =, and that pairing is called a parameter. Here the name is user_id and the value is 54, which is McSkidy's slot number. The page is not showing her account because she signed in as herself; it is showing her account because the address says 54.
+Changing One Number
+Click into the address bar, change 54 to a different number, and press enter.
+
+Somebody else’s account page loads. Their name, their address, their private account notes, all of it, sitting there for you to read.
+
+That is it. That is the break-in. No tools, no clever payload, nothing that would look unusual in a log. You asked for a different number and the site gave it to you.
+
+“Oh, that’s bad,” McSkidy says quietly. “That’s really bad.” how for you can go upto try low numbers Account creates from lowest to highest all way to down user_id=1. That account belongs to the important person may be admin or admin-level users may be sits in there
+Answer the questions below
+What is the name of the parameter in the address bar that decides which account is displayed? → check the link
+
+What flag is stored in the head of security’s account notes? → check the link
+
+What we do to hide them?
+
+Don’t use simple, predictable numbers (1, 2, 3, 4) in your website links or forms. If a user sees profile/101, they will naturally try profile/102.
+Instead, use long, random, impossible-to-guess codes (like profile/a8f9-4b2c-91d0).
+Note: Still do Step #1 even if you use random codes!
+2. Never accept user_id or role from user-controlled inputs (like URL parameters, JSON bodies, or cookies that aren't cryptographically signed).
+
+So Thats it for this room make sure to follow for more
