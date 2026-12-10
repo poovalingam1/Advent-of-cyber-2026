@@ -15,3 +15,4 @@ A complete walkthrough collection for TryHackMe's Advent of Cyber 2026 rooms.
 | 7 | Web technologies and HTTP | [Day7: (Home)page alone](<Day7: (Home)page alone>) |
 | 8 | Directory brute-forcing | [Day 8: Behind Every Door](<Day 8: Behind Every Door>) |
 | 9 | Insecure direct object references (IDOR) | [DAY 9:Next Door Neighbour](<DAY 9:Next Door Neighbour>) |
+| 10| Let Myself in | [DAY 10:Next Door Neighbour] |
