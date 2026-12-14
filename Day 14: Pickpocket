@@ -1,0 +1,82 @@
+See how an info stealer lifts saved browser passwords, and learn the habits that stop it.
+
+Before that we want to know what is info-stealer. its a software contains bad thing that able to steal sensitive info from your devices like(mobiles, computers, laptops etc). it also called with an familiar name called MALWARE
+
+Learning Objectives
+Understand what malware is, and the myths that let it succeed
+Recognize the main types of malware and how they differ
+See how an info stealer lifts the passwords saved in your web browser
+Learn the everyday habits that stop it: a password manager, MFA, and careful downloads
+Watch a safe stand-in info stealer at work, and see a password manager shut it down
+“Malware” is just a short way of saying malicious software, a program written to do something harmful to you, your computer, or your information, usually without you realizing it’s there.
+
+That’s the whole idea. It’s software, like any other program on your computer. The only difference is that it was built to work against you rather than for you. It doesn’t need to be loud or dramatic. In fact, the best malware is the kind you never notice,
+
+A Few Myths Worth Clearing Up
+Before we go further, let’s knock down some common ideas that simply aren’t true. Believing these is exactly what lets malware do its job.
+
+“I’d know if my computer was infected.” Usually not. The most successful malware is designed to stay hidden and keep your computer working normally, so you have no reason to suspect anything.
+“It only happens if you visit dodgy websites.” Ordinary, trustworthy-looking downloads, email attachments, and even ads on normal websites can carry it.
+“Antivirus means I’m completely safe.” Antivirus is genuinely helpful and worth having, but it’s a safety net, not a force field. New malware is created faster than any single tool can catch all of it. Your habits matter just as much.
+“It’s only a problem for big companies.” Everyday people are targeted constantly, precisely because their passwords, bank logins, and accounts are valuable and often less protected.
+The Main Types of Malware
+Malware isn’t one single thing, it’s a family. Here are the members you’re most likely to hear about, in plain English, each with an everyday comparison to make it stick.
+
+TypeIn plain EnglishEveryday analogy
+
+Virus: Hides inside a file or program and spreads when you run itA cold that spreads when people share things
+2. Worm: Spreads by itself across a network, no clicking neededA weed that spreads on its own
+
+3. TrojanPretends to be something safe so you’ll open itA gift box with something nasty inside
+
+4. Ransomware: Locks your files and demands payment to unlock themA burglar who changes your locks and charges you for the key
+
+5. Spyware / info stealer: Quietly watches and steals your dataA pickpocket going through your pockets unnoticed
+
+6. Adware: Buries you in ads and tracks what you doJunk mail that never stops
+
+Answer the questions below
+
+What two words is “malware” short for? → malicious software
+Which type of malware pretends to be something safe so that you’ll open it? →Trojan
+Which type of malware quietly watches and steals your data? (One word) → info stealer or spyware
+how did it get onto everyone’s machines, and how do we make sure it can’t hurt us again?
+
+How a Pickpocket Gets Into Your Pocket
+An info stealer can’t do anything until someone runs it. So its whole job is to trick you into running it. The most common tricks are surprisingly ordinary:
+
+“Free” versions of software that normally costs money. A cracked game, a “free” copy of an expensive program, an activation tool that “unlocks” paid features. These are among the most common ways info stealers spread.
+Fake downloads. A site that looks like the real thing and offers you the installer you were searching for, except the installer has a passenger.
+Ads and search results that aren’t what they claim. Attackers pay to show fake download links right at the top of search results.
+Email attachments and links. The old classic: an attachment that “needs” you to open it.
+Here’s the mindset to take away, and it’s worth saying plainly: if something valuable is being handed to you for free, stop and ask why. Making good software costs real money. When the price tag disappears, the cost usually hasn’t. It’s just been moved somewhere you can’t see. Very often, you and your data are the payment. There’s no such thing as free software; there’s only software where you haven’t spotted the price yet.
+
+Why Your Browser’s Saved Passwords Are a Jackpot
+When you tell your web browser “yes, remember this password,” it saves that password on your computer so it can fill it in for you next time. That’s genuinely convenient. It’s also exactly what the info stealer came for.
+
+You might think: surely the browser locks those away? It does, sort of. The saved passwords are kept in a scrambled (encrypted) form so a stranger can’t just read the file. There’s a problem, though: the key that unscrambles them is sitting on the same computer, because your browser needs it to fill your passwords in for you.
+
+So when a program runs as you, on your computer, it can simply ask for that key the same way your browser does, and unscramble every saved password in a fraction of a second. No cracking, no guessing. To the computer, the info stealer looks just like you asking to see your own passwords.
+
+The Habits That Shut It Down
+The good news is that you don’t need to be technical to defeat this. You need three habits.
+
+Use a password manager instead of your browser
+Turn on the second step (MFA / two-step verification)
+Be careful what you download
+Answer the question
+
+According to this task, what should you use instead of your browser to store your passwords? (Two words) → password manager
+What is the name of the security habit, often called “two-step verification,” that requires a second thing besides your password to log in? (Two words, or its three-letter abbreviation) → mfa
+The info stealer can read your scrambled browser passwords because the key that unlocks them is kept on the same [ ? ] as the passwords. (One word) → fraction
+Is a cracked copy of expensive software a safe way to save money? (Yea/Nay) → nay
+What You Just Learned
+You’ve now seen, first-hand, why McSkidy was so worried, and why the fix is so reachable:
+
+Malware is simply software built to work against you, and the sneakiest kind is the sort you never notice.
+An info stealer quietly lifts your data, especially the passwords saved in your browser, which it can unscramble in seconds because the key is right there on the machine.
+It usually arrives disguised as something you wanted, often “free” software, so be careful what you download.
+The residents who used a password manager, switched on MFA, and downloaded carefully were the ones the Bandits couldn’t rob.
+What is the flag hidden among the stolen logins? →
+
+When you pointed the tool at the password manager vault, what did it manage to steal? (One word) → nothing
