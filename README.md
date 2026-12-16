@@ -21,3 +21,4 @@ A complete walkthrough collection for TryHackMe's Advent of Cyber 2026 rooms.
 | 13| Neighbourhood watch | Day 13 | 
 | 14| Pickpocket          | Day 14 |
 | 15| who turned the lights| Day 15| 
+| 16| Footprints in the snow| Day 16 | 
