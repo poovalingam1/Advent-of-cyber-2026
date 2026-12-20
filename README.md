@@ -25,3 +25,4 @@ A complete walkthrough collection for TryHackMe's Advent of Cyber 2026 rooms.
 | 17| Unwarp the Evidence   | Day 17 |
 | 18| Homemade              | Day 18 |
 | 19| Battle plan           | Day 19 |
+| 20| Casting the joint     | Day 20 |
