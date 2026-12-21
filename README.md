@@ -26,3 +26,4 @@ A complete walkthrough collection for TryHackMe's Advent of Cyber 2026 rooms.
 | 18| Homemade              | Day 18 |
 | 19| Battle plan           | Day 19 |
 | 20| Casting the joint     | Day 20 |
+| 21| Top of the Stairs     | Day 21 |
