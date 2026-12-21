@@ -1,0 +1,72 @@
+Techo has gone rogue. Learn privilege escalation: climb from a low-privilege foothold to root.
+This topic is my personal fav one Privilege escalation hunt for the weakness on the box that Techo is exploiting, and climb from that low-privilege foothold all the way up to full administrative control of the box. That climb is the whole room: it is what keeps Wareville's power on, and it is the access
+Learning Objectives
+What privilege escalation is, and why a low-privilege foothold isn't the same as controlling a machine
+How trusted, privileged Linux components can become the route to root
+How to enumerate a machine to find and confirm a weakness before exploiting it
+How to escalate from an ordinary user to root, verify it, and understand the defense
+
+Logging in to your remote Linux computer
+The command to use SSH to log in to our remote computer is simple. We need two things:
+The IP address of the remote computer
+The username & password for an account that is on that remote computer.
+
+The details of these have been provided below.
+What if the program you trust to safely become an administrator was itself the way in? And what if a flaw exactly like that sat hidden in the default install of every major Linux distribution for over a decade before anyone noticed?
+Its not hypothetical its happens in linux distribution let we see one like this In 2022, researchers disclosed PwnKit (CVE-2021–4034), a bug in pkexec, part of the polkit toolkit, which ships by default on every major Linux distribution and quietly runs with full administrator power. Any normal user just an exploit boom…. You're in as root a powerful user in linux enviroment
+From Foothold to Ownership
+As we mentioned in the previous task, McSkidy already has a foothold on Techo's relay box: a working login as the low-privilege bandit-hunter account. That is a real achievement, but it is not the same as owning the machine. A foothold lets us run commands as one ordinary user. Ownership lets us read, change, or destroy anything on the system.
+Privilege escalation is the bridge between those two states. It is the act of moving from a lower-permission account to a higher-permission one by abusing a flaw or a leftover misconfiguration. Local privilege escalation, the kind this room covers, means climbing that ladder on a machine we are already on.
+That climb can go in two directions. Sometimes you move straight up, from an ordinary account to the admin account on the very same machine; that is vertical privilege escalation. Other times you move sideways, from one ordinary user's account into a different account at the same permission level, to reach files or systems only that second account can see; that is horizontal privilege escalation. The access Techo is holding on techo-relay is root-level, not a peer account, so stopping him needs the vertical kind, and that is the exact climb we are about to repeat.
+At the top of that ladder sits root, the all-powerful Linux account. Root carries user ID 0 (UID 0), and it can read, write, or run anything on the machine with no restrictions. Getting a shell as root is the whole game.
+The SUID Mechanism
+Most root compromises are not movie wizardry. They are somebody's forgotten shortcut. To see how one such shortcut works, consider a normal, necessary Linux feature: the SUID bit.
+Normally, a program runs with the privileges of the person who launched it. The SUID (set user ID) bit changes that. When it is set on a program, the program runs with the privileges of the file's owner instead. You can spot it in a file listing:
+$ ls -l /usr/bin/passwd
+-rwsr-xr-x 1 root root 68208 Mar 23  2024 /usr/bin/passwd
+
+Look at the s where you would normally expect an x. That single letter means SUID is set. Because /usr/bin/passwd is owned by root, any user who runs it briefly gains root's power, just long enough to update their password file. This is deliberate and safe here. It becomes dangerous when a program with the SUID bit can be tricked into running arbitrary commands, because then anyone who runs it becomes root.
+What is the name of the all-powerful Linux account, the one with user ID 0 that can read, write, or run anything on the machine? → root
+The Baron Samedit flaw abused the very command people trust to safely run things as an administrator. What is that command? → sudo
+When the SUID bit is set on a program, it runs with the privileges of the file's ___, not the person who launched it. Fill in the blank with one word. →owner
+Moving straight up from an ordinary account to the admin account, rather than sideways into another account at the same permission level, is called ___ privilege escalation. Fill in the blank with one word. → vertical
+
+Enumeration First, Exploitation Second
+McSkidy already holds a foothold, and Task 2 laid out exactly why that is not the same as owning the box. The temptation for a beginner is to start firing exploits immediately. Experienced attackers do the opposite. They enumerate first, meaning they gather facts about the machine before touching anything. You cannot pick the right key until you know the shape of the lock.
+The first question any attacker asks is "who am I right now?" The id command answers it.
+bandit-hunter@techo-relay:~$ id
+uid=1001(bandit-hunter) gid=1001(bandit-hunter) groups=1001(bandit-hunter)
+
+We are user ID 1001, an ordinary account. No special groups, and critically, no sudo group membership. Keep that fact in mind; it becomes the punchline shortly.
+Reading the Sudo Version
+Now for the fact this whole room turns on. The version number of sudo.
+sudo --version
+
+Sudo version 1.9.15p5
+
+The first line is the one that matters. 1.9.15p5 sits inside the vulnerable range for CVE-2025-32463, the flaw that affects sudo releases 1.9.14 through 1.9.17. A single number is the difference between a hardened box and a wide-open one.
+Let's also check what commands this account is allowed to run as root.
+sudo -l
+
+[sudo] password for bandit-hunter:
+Sorry, user bandit-hunter may not run sudo on techo-relay.
+
+Read that carefully. bandit-hunter is not permitted to run anything through sudo. On an ordinary box, this line means the account is a dead end for sudo abuse. Here, it does not, and understanding why is the heart of the vulnerability.
+Why Hands Out Root?
+Picture sudo as a security guard checking ID at a restricted door. This particular guard has a bad habit: he starts reading your paperwork while you are still walking through the doorway, before he has actually confirmed you are allowed in. 
+Hand him a stack of paperwork you wrote yourself, with an instruction buried inside that reads "give this person the master key," and because he is still holding that key while he reads, he follows the instruction before he ever reaches the part where he should have turned you away. That ordering mistake, checking too late, is exactly what CVE-2025-32463 does . Let's see precisely which piece of sudo's paperwork gets read too early.
+In CVE-2025–32463, the paperwork read too early is /etc/nsswitch.conf inside a user-supplied --chroot (-R) directory.
+The Premature Switch. When a local user runs sudo -R <folder>, vulnerable versions of sudo (1.9.14 through 1.9.17) change the root directory before checking /etc/sudoers to see if the user is even authorized to use -R.
+The Fake Paperwork. While evaluating the policy inside that fake root folder, sudo looks up user and group details via the Name Service Switch (NSS). It reads the attacker's forged /etc/nsswitch.conf instead of the real system file.
+The Master Key. That fake nsswitch.conf points sudo to a malicious shared library (libnss_*.so) inside the attacker's folder. Because sudo is still running with elevated root privileges while reading it, loading the library immediately executes the attacker's code as root before sudo ever rejects the command.
+
+The Fix and the Defense
+The sudo maintainers patched this in release 1.9.17p1. Upgrading past the vulnerable range closes the flaw outright. Alongside patching, least privilege is the standing defense: keep accounts and options trimmed to only what is genuinely needed, so a single logic bug has less to grab
+Answer the questions below
+Log in as bandit-hunter over SSH and run sudo - version. What sudo version is installed on Techo's box? → 1.9.15p5
+Which sudo command-line option does CVE-2025–32463 abuse to escalate to root? →- -chroot
+The exploit places a malicious configuration file inside the fake root directory so that sudo loads an attacker-supplied library as root. What is the filename of that configuration file? →nsswitch.conf
+Which sudo release fixed CVE-2025–32463, and is therefore the version you would upgrade to in order to defend against it? → 1.9.17p1
+
+So the flag is - - → THM{Priv_escing_to_the_grid}
+Thats it for this Blog's make sure follow for more….
