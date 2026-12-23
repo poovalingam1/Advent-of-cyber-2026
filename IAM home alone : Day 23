@@ -1,0 +1,47 @@
+Learn basic AWS enumeration and privilege escalation to regain access to your cloud.
+Today room we are going to learn about AWS and Enumeration and privilege escalation access on cloud our objectives are
+Learning Objectives
+Enumerate IAM users, policies, and roles from the AWS Console
+Understand what IAM role assumption ("Switch Role") does and perform it
+Read objects out of an S3 bucket
+Use the Lambda console Test feature to run a function
+
+Navigate to the AWS Console login form by using the link provided in the Credentials tab and fill in the form with the credentials. check on Cloud details on top of the page 
+Enumeration
+Looking Around
+In the AWS Console, search for IAM and open the service.
+Click IAM users in the left-hand menu.
+An IAM user is an identity in an AWS account, something a real person can sign in as. Every user can have permissions attached directly or through a group.
+once you click IAM users you will see list of users check our username click it and see permission policy 
+you see the resources and the roleAnswer the questions below
+How many IAM users are there in total in this account? →6
+Finding a Way
+Tracking Down the Role
+In the IAM Console, click Roles in the left-hand menu, and search for a role name that matches the role in the policy.
+Click the role. Then, in the Permissions tab, expand the attached policy.
+Navigate to the Trust relationships tab and look at the trusted entities. This should match your temporary user.
+What is the name of the first role you found? →PowerPlantAuditRole
+Escalation
+Becoming the Auditor
+Click the account menu in the top-right corner of the console, then Switch Role.
+Info: If multi-session is turned on, you can first click the Turn off multi-session support button and log in again with the provided credentials.
+Fill in your own account ID and the role name which is PowerPlantAuditRole you found, and confirm. Optionally, you can also customize the displayed name and color.
+"You're in. Now look for anything useful with your newfound role. Remember that you have S3 permissions now, so better start from there."
+Into the Vault
+Search for S3 and open the service.
+There is one bucket in the account. Click on it. named wareville-powerplant-vault
+Ensure you open and note down the value from password.txt as you will need it later. use can use cloudshell command
+aws s3 cp s3://wareville-powerplant-vault-xxxxxxxx/password.txt -
+use the command to open all the files
+Open the ops-access.txt file in the bucket, and note down the role name. Navigate back to the IAM service and Roles.
+once you find an role in the ops-access.txt switch it Becoming Ops
+Switch role again, this time using the new role name from the S3 file.
+Answer the questions below
+What is the access code you found inside the vault? →wareville-powerplant-vault
+What is the name of the second role, the one found in the vault file? →PowerPlantOpsRole
+
+Unlock Find the Control Function
+Search for Lambda and open the service. Click on the PowerPlantUnlock function, then click the Test button and create a new test event.
+in first remove everything in the parantheses and start the test its shows the result as access denied so the password was found on s3 bucket use the password like {"password": "TechoWasHere99"} and run the test it shows the flag
+What is the flag returned once the Power Plant is unlocked? →THM{th3_f1n4l_sh0wd0wn}
+That's all for this room make sure to follow for more updates
