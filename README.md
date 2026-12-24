@@ -29,3 +29,4 @@ A complete walkthrough collection for TryHackMe's Advent of Cyber 2026 rooms.
 | 21| Top of the Stairs     | Day 21 |
 | 22| Booby trap            | Day 22 |
 | 23| IAM home alone        | Day 23 | 
+| 24| Merry hackmas         | Day 24 | 
